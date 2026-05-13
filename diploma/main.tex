@@ -1,0 +1,150 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SHUTIS — Diploma Thesis (Cyber Security)
+% Э.Түвшинжаргал
+% Шинжлэх Ухаан, Технологийн Их Сургууль
+% Мэдээлэл, Холбооны Технологийн Сургууль
+% Compile: pdflatex main → bibtex main → pdflatex main → pdflatex main
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[
+11pt,
+oneside,
+english,
+singlespacing,
+nolistspacing,
+headsepline,
+]{MUST-Thesis}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T2A]{fontenc}
+\usepackage[mongolian]{babel}
+
+\usepackage{xcolor}
+\usepackage{pagecolor}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\newcolumntype{Y}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\usepackage{titlesec}      % required by MUST-Thesis.cls (\myformat)
+\usepackage{booktabs}      % for \toprule, \midrule, \bottomrule
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\tcbset{tab2/.style={enhanced,fonttitle=\bfseries,fontupper=\footnotesize\rmfamily,
+    colback=white,colframe=black,colbacktitle=white,
+    coltitle=black,center title,sharp corners=all}}
+
+\definecolor{LigthBlue}{RGB}{102,255,255}
+\definecolor{OliveGreen}{cmyk}{0.64,0,0.95,0.40}
+\definecolor{CadetBlue}{cmyk}{0.62,0.57,0.23,0}
+\definecolor{lightlightgray}{gray}{0.9}
+
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Эх код}
+\lstset{
+language=Python,
+basicstyle=\ttfamily\footnotesize,
+keywordstyle=\color{OliveGreen},
+commentstyle=\color{CadetBlue},
+numbers=left,
+numberstyle=\tiny,
+stepnumber=1,
+numbersep=5pt,
+backgroundcolor=\color{lightlightgray},
+frame=none,
+tabsize=2,
+captionpos=t,
+breaklines=true,
+showspaces=false,
+showtabs=false,
+columns=flexible,
+}
+
+\usepackage[autostyle=false]{csquotes}
+\usepackage[backend=bibtex,natbib=true,sorting=none,sortcites]{biblatex}
+\addbibresource{references.bib}
+
+\newcommand{\authorshipname}{Зохиогчийн эрх хамгаалал}
+\newcommand{\abbrevname}{Товчилсон үгс}
+\newcommand{\constantsname}{Физик тогтмолууд}
+\newcommand{\symbolsname}{Таних тэмдэгтүүд}
+\newcommand{\acknowledgementname}{Талархал}
+\newcommand{\abstractname}{Хураангуй}
+\newcommand{\conclusionname}{Дүгнэлт}
+
+%-------------------------------------------------------------------------------
+%	THESIS INFORMATION  --  ЗАСВАРЛАХ ШААРДЛАГАТАЙ ХЭСЭГ
+%-------------------------------------------------------------------------------
+
+\thesistitle{Нүдний зураг ашиглан гүн сургалтын аргаар уламжлалт эмнэлгийн оношлогоо хийх платформ хөгжүүлэх}
+\thesistitleeng{Development of a platform for traditional medical diagnosis using deep learning with eye images}
+\thesistype{Бакалаврын төгсөлтийн ажил}
+\authorshort{Э.Түвшинжаргал}
+\authorlong{Эрдэнэбаатар Түвшинжаргал}
+\authorcode{B190970135}
+\addresses{tuvshuutuvshinjargal22@gmail.com}
+\phonenumber{88862856}
+
+\supervisor{Удирдагч багшийн нэр Доктор(Ph.D)}                              % TODO
+\reader{}
+\advisorA{}                                                                  % TODO
+\advisorB{}                                                                  % TODO
+\degreeind{D061202}                                                          % TODO: мэргэжлийн индекс шалгах
+\degree{Мэдээллийн системийн аюулгүй байдал}
+\subject{Мэдээллийн сүлжээ, аюулгүй байдлын салбар}
+\keywords{нүдний зураг, эмнэлгийн оношлогооны платформ, гүн сургалт, DenseNet-121, олон шошгот ангилал, transfer learning, MuReD, веб платформ, FastAPI, Grad-CAM}
+\department{Мэдээллийн сүлжээ, аюулгүй байдлын салбар}
+\deptchair{Тэнхимийн эрхлэгчийн нэр Доктор(Ph.D)}                           % TODO
+\group{}
+\faculty{\href{http://www.sict.edu.mn}{Мэдээлэл, Холбооны Технологийн Сургууль}}
+\university{\href{http://www.must.edu.mn}{Шинжлэх Ухаан, Технологийн Их Сургууль}}
+
+\hypersetup{pdftitle=\ttitle}
+\hypersetup{pdfauthor=\shortname}
+\hypersetup{pdfkeywords=\keywordnames}
+\hypersetup{allcolors=black}
+
+\begin{document}
+
+\frontmatter
+\pagestyle{plain}
+
+\include{FrontBackMatter/Titlepage}
+\include{FrontBackMatter/Plan-Review}
+\include{FrontBackMatter/Declaration}
+\include{FrontBackMatter/Quotation}
+\include{FrontBackMatter/Abstract}
+\include{FrontBackMatter/Acknowledgments}
+\include{FrontBackMatter/Abbreviations}
+\include{FrontBackMatter/Constants}
+\include{FrontBackMatter/Symbols}
+\include{FrontBackMatter/Dedication}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\pagestyle{thesis}
+\myformat
+
+\include{Chapters/Chapter1}
+\include{Chapters/Chapter2}
+\include{Chapters/Chapter3}
+\include{Chapters/Chapter4}
+\include{Chapters/Chapter5}
+\include{Chapters/Conclusion}
+
+\appendix
+\include{Appendices/AppendixA}
+\include{Appendices/AppendixB}
+\include{Appendices/AppendixC}
+
+\defformat
+\addchaptertocentry{Ном зүй}
+\printbibliography[heading=bibliography,title={Ном зүй}]
+
+\end{document}

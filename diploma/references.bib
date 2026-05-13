@@ -1,0 +1,279 @@
+% =============================================================
+%  References for diploma thesis on multi-label retinal
+%  disease classification using deep learning.
+% =============================================================
+
+% ---------- Datasets ----------
+
+@misc{mured2022,
+  author       = {Manuel Alejandro Rodriguez Rivera and Hasan Al-Marzouqi and Panos Liatsis},
+  title        = {{Multi-Label Retinal Diseases (MuReD) Dataset}},
+  year         = {2022},
+  publisher    = {Mendeley Data},
+  doi          = {10.17632/pc4mb3h8hz.1},
+  howpublished = {\url{https://data.mendeley.com/datasets/pc4mb3h8hz/1}},
+  note         = {CC BY 4.0 license. Accessed: \today}
+}
+
+@article{rfmid2021,
+  author    = {Pachade, Samiksha and Porwal, Prasanna and Thulkar, Dhanshree and Kokare, Manesh and Deshmukh, Girish and Sahasrabuddhe, Vivek and Giancardo, Luca and Quellec, Gw{\'e}nol{\'e} and M{\'e}riaudeau, Fabrice},
+  title     = {Retinal Fundus Multi-Disease Image Dataset ({RFMiD}): A Dataset for Multi-Disease Detection Research},
+  journal   = {Data},
+  volume    = {6},
+  number    = {2},
+  pages     = {14},
+  year      = {2021},
+  publisher = {MDPI},
+  doi       = {10.3390/data6020014}
+}
+
+% ---------- Backbone architectures ----------
+
+@inproceedings{he2016resnet,
+  author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title     = {Deep Residual Learning for Image Recognition},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {770--778},
+  year      = {2016}
+}
+
+@inproceedings{tan2019efficientnet,
+  author    = {Tan, Mingxing and Le, Quoc V.},
+  title     = {{EfficientNet}: Rethinking Model Scaling for Convolutional Neural Networks},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  pages     = {6105--6114},
+  year      = {2019}
+}
+
+@inproceedings{huang2017densenet,
+  author    = {Huang, Gao and Liu, Zhuang and van der Maaten, Laurens and Weinberger, Kilian Q.},
+  title     = {Densely Connected Convolutional Networks},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {4700--4708},
+  year      = {2017}
+}
+
+@inproceedings{deng2009imagenet,
+  author    = {Deng, Jia and Dong, Wei and Socher, Richard and Li, Li-Jia and Li, Kai and Fei-Fei, Li},
+  title     = {{ImageNet}: A Large-Scale Hierarchical Image Database},
+  booktitle = {Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {248--255},
+  year      = {2009}
+}
+
+% ---------- Training tricks ----------
+
+@inproceedings{ioffe2015batchnorm,
+  author    = {Ioffe, Sergey and Szegedy, Christian},
+  title     = {Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  pages     = {448--456},
+  year      = {2015}
+}
+
+@article{lecun2015deep,
+  author    = {LeCun, Yann and Bengio, Yoshua and Hinton, Geoffrey},
+  title     = {Deep Learning},
+  journal   = {Nature},
+  volume    = {521},
+  number    = {7553},
+  pages     = {436--444},
+  year      = {2015}
+}
+
+@inproceedings{loshchilov2019adamw,
+  author    = {Loshchilov, Ilya and Hutter, Frank},
+  title     = {Decoupled Weight Decay Regularization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2019}
+}
+
+@inproceedings{shin2016deep,
+  author    = {Shin, Hoo-Chang and Roth, Holger R. and Gao, Mingchen and Lu, Le and Xu, Ziyue and Nogues, Isabella and Yao, Jianhua and Mollura, Daniel and Summers, Ronald M.},
+  title     = {Deep Convolutional Neural Networks for Computer-Aided Detection: {CNN} Architectures, Dataset Characteristics and Transfer Learning},
+  journal   = {IEEE Transactions on Medical Imaging},
+  volume    = {35},
+  number    = {5},
+  pages     = {1285--1298},
+  year      = {2016}
+}
+
+% ---------- Multi-label / loss ----------
+
+@inproceedings{lin2017focal,
+  author    = {Lin, Tsung-Yi and Goyal, Priya and Girshick, Ross and He, Kaiming and Doll{\'a}r, Piotr},
+  title     = {Focal Loss for Dense Object Detection},
+  booktitle = {Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  pages     = {2980--2988},
+  year      = {2017}
+}
+
+@inproceedings{ridnik2021asl,
+  author    = {Ridnik, Tal and Ben-Baruch, Emanuel and Zamir, Nadav and Noy, Asaf and Friedman, Itamar and Protter, Matan and Zelnik-Manor, Lihi},
+  title     = {Asymmetric Loss For Multi-Label Classification},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages     = {82--91},
+  year      = {2021}
+}
+
+@inproceedings{zhang2017mixup,
+  author    = {Zhang, Hongyi and Cisse, Moustapha and Dauphin, Yann N. and Lopez-Paz, David},
+  title     = {{mixup}: Beyond Empirical Risk Minimization},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2018}
+}
+
+@inproceedings{sechidis2011stratification,
+  author    = {Sechidis, Konstantinos and Tsoumakas, Grigorios and Vlahavas, Ioannis},
+  title     = {On the Stratification of Multi-Label Data},
+  booktitle = {Joint European Conference on Machine Learning and Knowledge Discovery in Databases (ECML PKDD)},
+  pages     = {145--158},
+  year      = {2011}
+}
+
+% ---------- Explainability ----------
+
+@inproceedings{selvaraju2017gradcam,
+  author    = {Selvaraju, Ramprasaath R. and Cogswell, Michael and Das, Abhishek and Vedantam, Ramakrishna and Parikh, Devi and Batra, Dhruv},
+  title     = {{Grad-CAM}: Visual Explanations from Deep Networks via Gradient-Based Localization},
+  booktitle = {Proceedings of the IEEE International Conference on Computer Vision (ICCV)},
+  pages     = {618--626},
+  year      = {2017}
+}
+
+% ---------- Medical / retinal context ----------
+
+@book{kanski2019clinical,
+  author    = {Salmon, John F.},
+  title     = {{Kanski's Clinical Ophthalmology: A Systematic Approach}},
+  edition   = {9},
+  publisher = {Elsevier},
+  year      = {2019},
+  isbn      = {9780702077111}
+}
+
+@article{wong2018global,
+  author    = {Wong, Tien Y. and Sabanayagam, Charumathi},
+  title     = {The War on Diabetic Retinopathy: Where Are We Now?},
+  journal   = {Asia-Pacific Journal of Ophthalmology},
+  volume    = {8},
+  number    = {6},
+  pages     = {448--456},
+  year      = {2019}
+}
+
+@article{tham2014global,
+  author    = {Tham, Yih-Chung and Li, Xiang and Wong, Tien Y. and Quigley, Harry A. and Aung, Tin and Cheng, Ching-Yu},
+  title     = {Global Prevalence of Glaucoma and Projections of Glaucoma Burden through 2040: A Systematic Review and Meta-analysis},
+  journal   = {Ophthalmology},
+  volume    = {121},
+  number    = {11},
+  pages     = {2081--2090},
+  year      = {2014}
+}
+
+@article{wong2014global,
+  author    = {Wong, Wan Ling and Su, Xinyi and Li, Xiang and Cheung, Chui Ming Gemmy and Klein, Ronald and Cheng, Ching-Yu and Wong, Tien Y.},
+  title     = {Global Prevalence of Age-Related Macular Degeneration and Disease Burden Projection for 2020 and 2040: A Systematic Review and Meta-analysis},
+  journal   = {The Lancet Global Health},
+  volume    = {2},
+  number    = {2},
+  pages     = {e106--e116},
+  year      = {2014}
+}
+
+@misc{who2019vision,
+  author       = {{World Health Organization}},
+  title        = {{World Report on Vision}},
+  year         = {2019},
+  howpublished = {\url{https://www.who.int/publications/i/item/9789241516570}},
+  note         = {Accessed: \today}
+}
+
+@article{resnikoff2020estimated,
+  author    = {Resnikoff, Serge and Lansingh, Van C. and Washburn, Lindsey and Felch, William and Gauthier, Tina-Marie and Taylor, Hugh R. and Eckert, Kristen and Parke, David and Wiedemann, Peter},
+  title     = {Estimated Number of Ophthalmologists Worldwide ({International Council of Ophthalmology Update}): Will We Meet the Needs?},
+  journal   = {British Journal of Ophthalmology},
+  volume    = {104},
+  number    = {4},
+  pages     = {588--592},
+  year      = {2020}
+}
+
+% ---------- Deep learning in ophthalmology ----------
+
+@article{gulshan2016development,
+  author    = {Gulshan, Varun and Peng, Lily and Coram, Marc and Stumpe, Martin C. and Wu, Derek and others},
+  title     = {Development and Validation of a Deep Learning Algorithm for Detection of Diabetic Retinopathy in Retinal Fundus Photographs},
+  journal   = {JAMA},
+  volume    = {316},
+  number    = {22},
+  pages     = {2402--2410},
+  year      = {2016}
+}
+
+@article{esteva2017dermatologist,
+  author    = {Esteva, Andre and Kuprel, Brett and Novoa, Roberto A. and Ko, Justin and Swetter, Susan M. and Blau, Helen M. and Thrun, Sebastian},
+  title     = {Dermatologist-Level Classification of Skin Cancer with Deep Neural Networks},
+  journal   = {Nature},
+  volume    = {542},
+  number    = {7639},
+  pages     = {115--118},
+  year      = {2017}
+}
+
+@article{abramoff2010retinal,
+  author    = {Abr{\`a}moff, Michael D. and Garvin, Mona K. and Sonka, Milan},
+  title     = {Retinal Imaging and Image Analysis},
+  journal   = {IEEE Reviews in Biomedical Engineering},
+  volume    = {3},
+  pages     = {169--208},
+  year      = {2010}
+}
+
+@article{litjens2017survey,
+  author    = {Litjens, Geert and Kooi, Thijs and Bejnordi, Babak Ehteshami and Setio, Arnaud Arindra Adiyoso and Ciompi, Francesco and Ghafoorian, Mohsen and van der Laak, Jeroen A.W.M. and van Ginneken, Bram and S{\'a}nchez, Clara I.},
+  title     = {A Survey on Deep Learning in Medical Image Analysis},
+  journal   = {Medical Image Analysis},
+  volume    = {42},
+  pages     = {60--88},
+  year      = {2017}
+}
+
+@article{liu2017detection,
+  author    = {Liu, Hong and Yu, Liang and Wang, Chen},
+  title     = {Image Enhancement Techniques for Retinal Fundus Image Analysis: A Review},
+  journal   = {Computer Methods and Programs in Biomedicine},
+  volume    = {139},
+  pages     = {183--193},
+  year      = {2017}
+}
+
+@article{sun2021lesion,
+  author    = {Sun, Rui and Li, Yihao and Zhang, Tianyun and Mao, Zhaoyu and Wu, Feng and Zhang, Yong},
+  title     = {Lesion-Aware Transformers for Diabetic Retinopathy Grading},
+  journal   = {arXiv preprint},
+  year      = {2021},
+  eprint    = {2106.13593},
+  archivePrefix = {arXiv}
+}
+
+@article{li2022survey,
+  author    = {Li, Tao and Bo, Wang and Hu, Chunyu and Kang, Hong and Liu, Hanruo and Wang, Kai and Fu, Huazhu},
+  title     = {Applications of Deep Learning in Fundus Images: A Review},
+  journal   = {Medical Image Analysis},
+  volume    = {69},
+  pages     = {101971},
+  year      = {2021}
+}
+
+% ---------- Tools ----------
+
+@misc{rwightman2019timm,
+  author       = {Ross Wightman},
+  title        = {{PyTorch Image Models}},
+  year         = {2019},
+  publisher    = {GitHub},
+  howpublished = {\url{https://github.com/rwightman/pytorch-image-models}},
+  note         = {Accessed: \today}
+}

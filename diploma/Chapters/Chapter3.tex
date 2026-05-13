@@ -1,0 +1,264 @@
+%-------------------------------------------------------------------------------
+%	CHAPTER 3: СУДАЛГААНЫ АРГА ЗҮЙ БА СИСТЕМ ЗОХИОМЖ
+%-------------------------------------------------------------------------------
+
+\chapter{Судалгааны арга зүй ба систем зохиомж}
+\label{ch:methodology}
+
+\section{Системийн ерөнхий архитектур}
+\label{sec:architecture}
+
+Уг ажилд хөгжүүлсэн системийн ажиллагааны ерөнхий шат нь дараах
+байдалтай: \textit{(i) өгөгдлийн ачаалалт ба урьдчилсан боловсруулалт,
+(ii) augmentation, (iii) backbone сүлжээгээр шинж бэлдэх,
+(iv) олон шошгот таамаглах толгой (head), (v) loss-ийн тооцоо ба
+оптимизаци, (vi) метрик тооцоолох ба үр дүнг хадгалах}.
+
+\begin{figure}[H]
+    \centering
+    % TODO: Системийн ерөнхий зураглалыг өөрөө бэлдээд (draw.io)
+    % Figures/architecture.png нэрээр оруулах.
+    \includegraphics[width=0.85\textwidth]{Figures/MUST_logo.jpg}
+    \caption[Системийн ерөнхий архитектур]{Системийн ерөнхий
+        архитектур: өгөгдөл $\to$ урьдчилсан боловсруулалт $\to$
+        augmentation $\to$ CNN backbone $\to$ multi-label head
+        $\to$ loss + metrics. \textit{(Зураглалыг өөрөө бэлдэх.)}}
+    \label{fig:arch}
+\end{figure}
+
+\section{Өгөгдлийн сан: MuReD}
+\label{sec:dataset}
+
+\subsection{Эх үүсвэр ба онцлог}
+
+MuReD (Multi-Label Retinal Diseases) өгөгдлийн санг
+Rodriguez et al.\ Mendeley Data платформ дээр CC BY 4.0 лицензтэй
+нийтэлсэн \cite{mured2022}. Уг сан нь ARIA, STARE, RFMiD гэсэн
+гурван өмнөх өгөгдлийн сангаас цуглуулагдсан, чанарын
+урьдчилсан боловсруулалт хийсэн \textbf{2{,}208 fundus зургаас}
+бүрдэх ба \textbf{20 өөр өвчний шошго} (\texttt{train\_data.csv} ба
+\texttt{val\_data.csv} файлуудаар хуваагдсан) агуулна. Зургийн
+формат нь \texttt{.tiff} ба \texttt{.png}, нягтаршил нь
+$520{\times}520$-аас $3400{\times}2800$ хүртэл өөр өөр.
+
+\subsection{Шошгуудын тархалт}
+
+\begin{table}[H]
+    \centering
+    \caption{MuReD дахь шошгын тархалт (TODO: жинхэнэ тоог
+        \texttt{train\_data.csv}-ээс гаргах)}
+    \label{tab:label-dist}
+    \begin{tabular}{llcc}
+        \toprule
+        \textbf{Товчлол} & \textbf{Нэр (Монгол)} & \textbf{Train} & \textbf{Val} \\
+        \midrule
+    DR     & Диабетын ретинопати                 &  322 &  74 \\
+    NORMAL & Хэвийн                              &  314 &  81 \\
+    MH     & Макулагийн нүх                      &  106 &  29 \\
+    ODC    & Дискний коломбома                   &  173 &  38 \\
+    TSLN   & Торлог судасны лезион               &  103 &  22 \\
+    ARMD   & Насжилттай макулагийн доройтол      &   98 &  28 \\
+    DN     & Дискний нейропати                   &  101 &  29 \\
+    MYA    & Миопийн аритропати                  &   52 &  19 \\
+    BRVO   & Хажуугийн судасны бөглөрөл          &   48 &  15 \\
+    ODP    & Дискний нүх                         &   41 &   9 \\
+    CRVO   & Голын судасны бөглөрөл              &   36 &   8 \\
+    CNV    & Хориоидал неоваскуляризаци          &   35 &  13 \\
+    RS     & Ретинит пигментоса                  &   36 &  11 \\
+    ODE    & Дискний хаван                       &   39 &   7 \\
+    LS     & Гэрлийн тойрог                      &   28 &   9 \\
+    CSR    & Төв сероз хориоретинопати           &   24 &   5 \\
+    HTR    & Гипертензийн ретинопати             &   21 &   7 \\
+    ASR    & Артериосклерозын ретинопати         &   20 &   6 \\
+    CRS    & Хориоретинит                        &   19 &   5 \\
+    OTHER  & Бусад                               &  163 &  46 \\
+        \midrule
+        \textbf{Нийт} & & \textbf{1{,}411} & \textbf{353} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Тэнцвэргүй байдлыг тоон утгаар илэрхийлэх индикатор болгож
+\emph{imbalance ratio} ($\max/\min$) ба per-class frequency-ийг
+ашиглана.
+
+\subsection{Хуваарилалт}
+
+Өгөгдлийг \texttt{train\_data.csv} (1{,}411 зураг) болон
+\texttt{val\_data.csv} (353 зураг) хуваарилалтаар ашигласан ба
+тест хийхэд \texttt{test\_data.csv} (444 зураг)-ийг ашиглана.
+Хуваарилалтыг анхны нийт 1{,}764 сургалтын зургаас 80/20 санамсаргүй
+хуваалтаар үүсгэсэн (seed\,=\,42).
+
+\section{Урьдчилсан боловсруулалт}
+\label{sec:preprocessing}
+
+\subsection{Алхам бүр}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{FOV cropping.} Хар хүрээг автоматаар таслах
+        (threshold + bounding box).
+    \item \textbf{Resize} $\to$ $224{\times}224$ (DenseNet-121-ийн
+        стандарт оролт).
+    \item \textbf{Normalisation.} ImageNet-ийн дундаж/стандарт
+        ($\mu=[0.485,0.456,0.406]$,
+        $\sigma=[0.229,0.224,0.225]$).
+    \item \textbf{CLAHE} (заавал биш) контраст сайжруулах.
+    \item \textbf{Channel order} $\to$ RGB.
+\end{enumerate}
+
+\subsection{Augmentation}
+
+Сургалтын явцад дараах stochastic трансформацуудыг хэрэгжүүлнэ
+(\texttt{albumentations}):
+\begin{itemize}[leftmargin=*]
+    \item Random horizontal/vertical flip.
+    \item Random rotation $\pm 15^{\circ}$.
+    \item Random brightness/contrast.
+    \item Gaussian blur (бага магадлалаар).
+\end{itemize}
+
+\section{Загвар ба архитектур}
+\label{sec:models}
+
+Тооцоолох нөөцийн хязгаарлалтыг (NVIDIA GTX~1650, 4\,GB VRAM)
+харгалзан үзэж, ImageNet-д сайн судлагдсан \textbf{DenseNet-121}-ийг
+үндсэн загвар болгож сонгосон. Энэ нь дараах шалтгаантай:
+(i) ~8\,M параметртэй тул GTX~1650 дээр batch size 8-аар тогтвортой
+ажиллана; (ii) feature reuse-ийн зарчим жижиг dataset-д давуу
+тал өгдөг \cite{huang2017densenet}; (iii) PyTorch-ийн torchvision
+сангаас pretrained жинг шууд татаж авч болдог.
+
+\begin{table}[H]
+    \centering
+    \caption{Сонгосон backbone}
+    \label{tab:models}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Загвар} & \textbf{Параметр} & \textbf{Оролт} & \textbf{Эх сурвалж} \\
+        \midrule
+        DenseNet-121 (pretrained on ImageNet)  & $\sim$8.0M  & $224{\times}224$ & \cite{huang2017densenet} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Multi-label head}
+
+Backbone-ийн төгсгөлийн ангиллын давхаргыг (\texttt{classifier})
+$1000$-аас $k=20$ гаралттай \texttt{Linear} давхаргаар сольж,
+шууд $\sigma$ (sigmoid) функцийг inference үед хэрэглэнэ.
+Сургалтын явцад логитуудаар шууд \texttt{BCEWithLogitsLoss} эсвэл
+focal loss-ыг тооцоолно (numerically stable).
+
+\begin{lstlisting}[language=Python, caption={Multi-label head солих жишээ
+(PyTorch)}, label={lst:head}]
+import torch.nn as nn
+from torchvision import models
+
+NUM_LABELS = 20
+
+def build_densenet121(num_labels=NUM_LABELS):
+    m = models.densenet121(weights=models.DenseNet121_Weights.IMAGENET1K_V1)
+    m.classifier = nn.Linear(m.classifier.in_features, num_labels)
+    return m
+\end{lstlisting}
+
+\section{Loss ба анги тэнцвэргүйн стратеги}
+\label{sec:loss}
+
+Хоёр loss функцийг харьцуулна:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{BCEWithLogitsLoss} (baseline) --- multi-label
+        ангиллын стандарт алдааны функц.
+    \item \textbf{Focal loss} \cite{lin2017focal} ($\gamma{=}2$,
+        $\alpha{=}0.25$) --- хүнд жишээнд илүү анхаарал хандуулж
+        rare class-уудын F1-ыг сайжруулдаг.
+\end{itemize}
+
+\section{Сургалтын тохиргоо}
+\label{sec:training}
+
+\begin{table}[H]
+    \centering
+    \caption{Сургалтын анхдагч тохируулга (GTX~1650 4\,GB-д тохирсон)}
+    \label{tab:training}
+    \begin{tabular}{ll}
+        \toprule
+        Параметр & Утга \\
+        \midrule
+        Optimizer        & AdamW \cite{loshchilov2019adamw} \\
+        Анхны LR         & $1\times10^{-4}$ \\
+        LR scheduler     & Cosine annealing, warmup 2 epoch \\
+        Weight decay     & $1\times10^{-4}$ \\
+        Batch size       & 8 \\
+        Epoch            & 20 (early stopping, patience 5) \\
+        Mixed precision  & On (\texttt{torch.cuda.amp}) \\
+        Random seed      & 42 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Reproducibility-ийн төлөө random seed-ийг ($42$) numpy, torch,
+random бүрд тогтоох ба \texttt{torch.backends.cudnn.deterministic
+=True}. Тооцоолох нөөцийн хязгаарлалтаар уг ажилд \emph{нэг seed-ийн}
+үр дүнг тайлагнах ба статистик хэлбэлзлийг (variance) цаашдын
+ажлын чиглэлд тэмдэглэв.
+
+\section{Үнэлгээний протокол}
+\label{sec:eval}
+
+\subsection{Метрикүүд}
+
+Тогтсон validation set дээр:
+\begin{itemize}[leftmargin=*]
+    \item Per-class ROC-AUC, дараа нь macro/micro average.
+    \item Per-class Average Precision, дараа нь mAP.
+    \item Per-class F1@best-threshold (validation дээр grid search).
+    \item Macro/micro F1, Hamming loss, subset accuracy.
+\end{itemize}
+
+\subsection{Threshold-ийн оновчлол}
+
+Шошго бүрд validation дээр $0.05$ алхамтай $[0.05,0.95]$
+муж дотор F1-score-ийг maximise хийдэг $t_{j}^{\ast}$
+threshold-ыг тогтооно.
+
+\subsection{Статистик хэлбэлзэл}
+
+Тооцоолох нөөц хязгаарлагдмал тул нэг seed-ийн үр дүнгээр гол
+харьцуулалтыг хийнэ. Хэлбэлзлийг үнэлэхийн тулд validation set
+дээр $1000$ удаа bootstrap resampling хийж 95\% confidence
+interval тайлагнах боломжтой.
+
+\section{Хэрэгжүүлэлтийн орчин}
+\label{sec:impl}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Хэл / framework:} Python 3.10, PyTorch 2.x,
+        \texttt{torchvision}, \texttt{albumentations}, \texttt{scikit-learn}.
+    \item \textbf{Hardware:} Acer Nitro 5 зөөврийн компьютер,
+        NVIDIA GeForce GTX 1650 (4\,GB GDDR6 VRAM), 8\,GB DDR4
+        системийн санах ой, CUDA 12.x. Mixed-precision
+        (\texttt{torch.cuda.amp}) идэвхжүүлэх нь VRAM-ийн
+        зарцуулалтыг ойролцоогоор $40\%$ бууруулдаг тул GTX~1650
+        дээр DenseNet-121 batch size 8-аар тогтвортой ажиллана.
+    \item \textbf{Туршилт удирдах:} TensorBoard эсвэл JSON log
+        файлууд.
+    \item \textbf{Эх код:} \href{https://github.com/}{GitHub} (TODO:
+        холбоос).
+\end{itemize}
+
+\begin{lstlisting}[language=Python, caption={Сургалтын epoch-ийн үндсэн loop
+(тоймлосон жишээ)}, label={lst:trainloop}]
+for epoch in range(EPOCHS):
+    model.train()
+    for x, y in train_loader:
+        x, y = x.to(device), y.to(device).float()
+        with torch.cuda.amp.autocast():
+            logits = model(x)
+            loss = criterion(logits, y)
+        scaler.scale(loss).backward()
+        scaler.step(optimizer); scaler.update(); optimizer.zero_grad()
+
+    metrics = evaluate(model, val_loader)
+    scheduler.step()
+\end{lstlisting}

@@ -1,0 +1,110 @@
+%-------------------------------------------------------------------------------
+%	ABSTRACT  --  Хураангуй (Mongolian)
+%	Custom layout that avoids the buggy `abstract` env in the .cls.
+%-------------------------------------------------------------------------------
+
+\chapter*{Хураангуй}
+\addcontentsline{toc}{chapter}{Хураангуй}
+\thispagestyle{plain}
+
+\begin{center}
+{\large \univname\par}
+{\facname\par}\vspace{0.5cm}
+{\Large \textbf{\ttitle}\par}\medskip
+{\shortname}\par
+\addressname
+\end{center}
+
+\vspace{0.5cm}
+
+Нүдний торлог бүрхэвчийн өвчнүүд (диабетын ретинопати, глауком,
+насжилттай холбоотой макулагийн доройтол г.м.) хүний хараагүй болох
+гол шалтгаануудын нэг бөгөөд эрт илрүүлэлт нь онош, эмчилгээний үр
+дүнд шууд нөлөөлдөг. Гэвч нүдний эмч нарын хүн амд харьцах
+харьцаа хязгаарлагдмал, гар аргаар хийгдэх онош нь субъектив,
+цаг хугацаа их шаарддаг тул компьютерт суурилсан туслах онош
+(CAD) системийн хэрэгцээ нэмэгдэж байна. Бодит хэрэглээнд
+нэг хүний нүдэнд нэгэн зэрэг хэд хэдэн өвчин илэрдэг учраас
+энэхүү ажилд олон шошгот ангилал (multi-label classification)
+гэсэн хандлагыг сонгож, конволюцийн нейрон сүлжээнд (CNN) суурилсан
+загваруудыг харьцуулан үнэлэх зорилт тавьсан болно.
+
+Судалгаанд олон нийтэд нээлттэй \textbf{MuReD} (Multi-Label Retinal
+Diseases) өгөгдлийн сан \cite{mured2022} болон ийм төрлийн нэмэлт
+эх сурвалжуудыг ашигласан. MuReD нь ARIA, STARE, RFMiD гэсэн гурван
+өгөгдлийн сангаас цуглуулсан, чанарын урьдчилсан боловсруулалт
+хийсэн нийт 2208 fundus зураг, 20 өөр өвчний шошготой бөгөөд
+анги тэнцвэргүй байдлыг харьцангуй сайжруулсан байдлаараа онцлог
+юм \cite{mured2022,rfmid2021}.
+
+Судалгааны үндсэн хэсэгт ImageNet дээр урьдчилан сургасан DenseNet-121
+\cite{huang2017densenet} архитектурыг transfer learning аргаар
+fine-tune хийж, BCEWithLogits алдааны функц ба focal loss
+\cite{lin2017focal}-ыг ижил гарааны нөхцөлд харьцуулсан. Тооцоолох
+нөөцийг (NVIDIA GeForce GTX~1650, 4\,GB VRAM) харгалзан single-seed
+протокол ашигласан. Үнэлгээний хэмжүүр болгож mean Average Precision
+(mAP), ROC-AUC, F1-score, Hamming loss-ийг ашигласан.
+
+Сургасан загварыг бодит хэрэглээнд нийцүүлэн FastAPI (Python) микросервис,
+Next.js 16 фронтэнд, Supabase өгөгдлийн сан бүхий \textbf{оношлогооны веб
+платформ}-д байрлуулсан. Платформ нь fundus зургийг байршуулснаар
+автоматаар 20 өвчний магадлал болон Grad-CAM дулааны зураглалыг
+эмчид харуулах боломжийг бүрдүүлнэ.
+
+\vspace{0.5cm}
+\noindent\textbf{Түлхүүр үг:} \keywordnames
+
+\clearpage
+
+%-------------------------------------------------------------------------------
+%	ABSTRACT (English)
+%	NOTE: we switch language and use hardcoded English text here, because
+%	the metadata macros like \univname contain Cyrillic which won't render
+%	under English/OT1 encoding.
+%-------------------------------------------------------------------------------
+
+\selectlanguage{english}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\thispagestyle{plain}
+
+\begin{center}
+{\large Mongolian University of Science and Technology\par}
+{School of Information and Communication Technology\par}\vspace{0.5cm}
+{\Large \textbf{\ttitleng}\par}\medskip
+{Tuvshinjargal E.}\par
+tuvshuutuvshinjargal22@gmail.com
+\end{center}
+
+\vspace{0.5cm}
+
+Retinal diseases such as diabetic retinopathy, glaucoma and age-related
+macular degeneration are leading causes of irreversible blindness, and
+their early detection has a direct impact on prognosis. Manual fundus
+examination is, however, limited by a global shortage of ophthalmologists
+and by inter-reader variability, motivating the use of computer-aided
+diagnosis (CAD). Because multiple pathologies frequently coexist in a
+single eye, this work frames the problem as multi-label classification
+and benchmarks DenseNet-121 \cite{huang2017densenet} on the publicly
+available MuReD (Multi-Label Retinal Diseases) dataset \cite{mured2022},
+which contains 2{,}208 fundus images labelled with 20 disease classes
+(including DR, ARMD, MH, ODC, CNV and 15 further categories)
+and was curated from the ARIA, STARE and RFMiD sources with
+quality-control post-processing.
+
+An ImageNet-pretrained DenseNet-121 backbone is fine-tuned and compared
+under two objectives, binary cross-entropy and focal loss
+\cite{lin2017focal}, with the latter targeting the dataset's residual
+class imbalance. Due to compute constraints (NVIDIA GeForce GTX~1650,
+4\,GB VRAM), a single-seed protocol is used. Performance is reported
+using mean Average Precision (mAP), per-class ROC-AUC, F1-score and
+Hamming loss. The trained model is deployed in a web-based diagnosis
+platform built with FastAPI, Next.js~16, and Supabase, enabling
+physicians to upload fundus images and receive multi-label predictions
+together with Grad-CAM saliency maps.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} retinal diseases, fundus imaging, multi-label
+classification, deep learning, DenseNet-121, web platform, Grad-CAM, MuReD.
+
+\selectlanguage{mongolian}

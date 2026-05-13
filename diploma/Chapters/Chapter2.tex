@@ -1,0 +1,203 @@
+%-------------------------------------------------------------------------------
+%	CHAPTER 2: ОНОЛЫН ҮНДЭСЛЭЛ БА УРАН ЗОХИОЛЫН ТОЙМ
+%-------------------------------------------------------------------------------
+
+\chapter{Онолын үндэслэл ба уран зохиолын тойм}
+\label{ch:literature}
+
+\section{Нүдний торлог бүрхэвчийн анатомийн ба клиникийн үндэслэл}
+\label{sec:retina-anatomy}
+
+Нүдний торлог бүрхэвч (retina) нь нүдний ёроолд байрлах гэрэл
+мэдрэгч мэдрэлийн эс бүхий нимгэн давхарга бөгөөд гэрлийн дохиог
+цахилгаан импульс болгон хувиргаж нүдний мэдрэлээр (optic nerve)
+тархи руу дамжуулдаг. Үндсэн бүтэц элементүүдэд макула (macula),
+fovea, оптик диск (optic disc), судаснууд (vasculature) ордог.
+Эдгээр бүтцэд гарах өөрчлөлт нь өвчин эмгэгийг зураглах гол
+индикатор болдог \cite{kanski2019clinical}.
+
+\subsection{Түгээмэл өвчнүүд}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Диабетын ретинопати (DR).} Сахарын шижингээс үүдэлтэй
+        бичил судасны өөрчлөлтөөр тодорхойлогддог. NPDR (non-proliferative)
+        ба PDR (proliferative) гэсэн үе шаттай. Microaneurysm,
+        haemorrhage, exudate зэрэг шинж тэмдгүүд илэрнэ \cite{wong2018global}.
+    \item \textbf{Глауком.} Нүдний даралтын өсөлтөөс үүдэн оптик
+        мэдрэлийн ширхэгийн гэмтэлтэй холбоотой бөгөөд cup-to-disc
+        ratio өсдөг \cite{tham2014global}.
+    \item \textbf{Насжилттай холбоотой макулагийн доройтол (AMD).}
+        Drusen, RPE-ийн өөрчлөлт зэргээр илэрдэг бөгөөд хөгжингүй
+        улсуудад өндөр настнуудын хараа алдалтын тэргүүлэх шалтгаан
+        \cite{wong2014global}.
+    \item \textbf{Судасны бөглөрөл (RVO/RAO), миопийн өөрчлөлтүүд,
+        макулярын хаван} болон бусад олон эмгэгүүд клиникт байнга
+        тохиолдоно. MuReD өгөгдлийн санд нийт 20 шошго багтсан
+        \cite{mured2022}.
+\end{itemize}
+
+\subsection{Олон өвчний хамтын тохиолдол}
+
+Эмнэлзүйн практикт нэг fundus зурагт хэд хэдэн эмгэг зэрэг
+илрэх нь түгээмэл (жишээ нь DR + макулярын хаван + катаракт).
+Тиймээс нэг шошгот ангилал нь бодит нөхцөлийг бүрэн илэрхийлэхгүй
+ба \emph{multi-label classification} хандлага илүү тохиромжтой.
+
+\section{Fundus дүрсжүүлэлт ба урьдчилсан боловсруулалт}
+\label{sec:fundus-imaging}
+
+Fundus камер нь нүдний ёроолын өнгөт дүрсийг нэвтрэх гэрлийн
+заслын аргаар авдаг. Дүрсжүүлэлтэд гарах нийтлэг сорилтууд:
+\begin{itemize}[leftmargin=*]
+    \item Гэрэлтүүлгийн жигд бус байдал (illumination variation).
+    \item Камер хоорондын ялгаа (resolution, FOV).
+    \item Чанарын асуудал (artifact, blur, low contrast).
+    \item Нүдний бөмбөлгийн илрэхгүй талын хар хүрээ (vignette).
+\end{itemize}
+Эдгээрийг арилгахын тулд CLAHE, gamma correction, FOV cropping,
+resize-normalisation зэрэг урьдчилсан боловсруулалт хэрэглэх нь
+түгээмэл \cite{liu2017detection}.
+
+\section{Компьютерт суурилсан туслах онош (CAD)}
+\label{sec:cad}
+
+CAD системүүд эмчид оношлогооны үед туслах зорилготой бөгөөд
+анхдагч хувилбарууд нь гар аргаар сонгосон шинжүүдэд (handcrafted
+features) suurilan SVM, Random Forest зэрэг сонгодог классификаторуудыг
+хэрэглэдэг байсан \cite{abramoff2010retinal}. Гүн сургалтын хөгжлөөр
+шинж бэлдэх алхам автоматжсан бөгөөд дотоод дүрслэлийг шууд сурдаг
+end-to-end загварууд давамгайлж эхэлсэн \cite{litjens2017survey}.
+
+\section{Гүн сургалтын суурь ойлголтууд}
+\label{sec:dl-basics}
+
+\subsection{Конволюцийн нейрон сүлжээ (CNN)}
+
+CNN нь зураг боловсруулахад зориулсан архитектур бөгөөд орон зайн
+харилцан хамаарлыг хадгалсан \emph{convolutional} давхаргуудаар
+шинж бэлддэг. Үндсэн бүрэлдэхүүн хэсгүүд: convolution, pooling,
+batch normalisation \cite{ioffe2015batchnorm}, ReLU activation,
+fully connected (эсвэл global average pooling) давхарга
+\cite{lecun2015deep}.
+
+\subsection{ResNet}
+He et al. \cite{he2016resnet} танилцуулсан ResNet нь \emph{residual
+connection} ($y = F(x) + x$) -ийг ашиглан гүн сүлжээний optimisation-ийн
+хүндрэлийг арилгасан. ResNet-18/34/50/101/152 хувилбарууд нь
+ImageNet-д өргөн хэрэглэгддэг.
+
+\subsection{EfficientNet}
+Tan ба Le \cite{tan2019efficientnet} compound scaling-ийн зарчимд
+тулгуурлан өргөн (width), гүн (depth), оролтын нягтаршил (resolution)
+гурвыг тэнцвэртэй томруулдаг өгөгдлийн ач холбогдол өндөртэй
+загвар санал болгосон. B0--B7 серийн загварууд параметр-нарийвчлалын
+харьцангуй сайн trade-off үзүүлдэг.
+
+\subsection{DenseNet}
+Huang et al. \cite{huang2017densenet} танилцуулсан DenseNet нь
+давхарга бүрийг өмнөх бүх давхарга руу шууд холбож (dense connection)
+шинжүүдийг дахин ашиглах байдлаар (feature reuse) параметрийн
+үр ашгийг сайжруулсан. DenseNet-121 ($\sim$8\,M параметр) нь
+ResNet-50 ($\sim$25.6\,M)-аас гурав дахин жижиг боловч ImageNet
+дээр харьцуулагдахуйц нарийвчлалтай байдаг тул хязгаарлагдмал
+VRAM-тэй орчинд оновчтой сонголт болдог.
+
+\subsection{Transfer learning}
+
+Олон шошгот fundus ангилалд хязгаарлагдмал хэмжээний өгөгдөл
+байгаа учраас (MuReD: 2208 зураг) шууд эхнээс сургах (training
+from scratch) нь overfit-руу хүргэдэг. ImageNet \cite{deng2009imagenet}
+дээр сургасан жинг ашиглан зорилтот доменд fine-tune хийх
+\emph{transfer learning} нь медицин дүрсний хэрэглээнд стандарт
+хандлага болсон \cite{shin2016deep}.
+
+\section{Олон шошгот ангилал}
+\label{sec:multilabel}
+
+Multi-class classification-аас \emph{multi-label classification}
+ялгарах гол шинж нь нэг дээж дээр хэд хэдэн ангилал зэрэг
+``идэвхтэй'' байж болохт оршино. Гаралт нь $\sigma$ (sigmoid)
+функцээр $[0,1]$ хооронд нормчлогдсон $k$ хэмжээст вектор бөгөөд
+threshold-оор binary шошго болгон хувиргадаг.
+
+\subsection{Алдааны функцүүд}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Binary Cross-Entropy (BCE).}
+        $\mathcal{L}_{\text{BCE}}=-\frac{1}{N}\sum_{i=1}^{N}\sum_{j=1}^{k}\big[y_{ij}\log\hat{y}_{ij}+(1-y_{ij})\log(1-\hat{y}_{ij})\big]$
+    \item \textbf{Focal loss} \cite{lin2017focal}.
+        $\mathcal{L}_{\text{Focal}}=-\alpha_{j}(1-\hat{y}_{ij})^{\gamma}y_{ij}\log\hat{y}_{ij}-(1-\alpha_{j})\hat{y}_{ij}^{\gamma}(1-y_{ij})\log(1-\hat{y}_{ij})$.
+        Хүнд жишээнд төвлөрөх байдлаар анги тэнцвэргүйн нөлөөг
+        бууруулна.
+    \item \textbf{Asymmetric loss (ASL)} \cite{ridnik2021asl} ---
+        positive ба negative талд тус тусдаа $\gamma$ ашиглан
+        multi-label-д тохирсон сайжруулалт.
+\end{itemize}
+
+\subsection{Анги тэнцвэргүй байдлыг шийдвэрлэх}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Class re-weighting} --- багц тоо бүхий шошгод
+        илүү жин өгөх.
+    \item \textbf{Oversampling/undersampling} --- үл төлөөлөх
+        ангиудыг олон удаа sample хийх.
+    \item \textbf{Data augmentation} --- random flip, rotation,
+        color jitter, CutMix, MixUp \cite{zhang2017mixup}.
+    \item \textbf{Threshold tuning} --- инфер хийх үеийн шийдвэрлэх
+        босгыг ангид тус бүрд оновчлох.
+\end{itemize}
+
+\section{Үнэлгээний метрикүүд}
+\label{sec:metrics}
+
+Олон шошгот ангилалд нийтлэг хэрэглэгддэг метрикүүд:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{ROC-AUC} (анги бүрд тус тусдаа, дараа нь macro/micro
+        average).
+    \item \textbf{mAP} --- mean Average Precision, precision-recall
+        мужийн дундаж.
+    \item \textbf{F1-score (micro/macro)} --- precision ба recall-ийн
+        гармоник дундаж.
+    \item \textbf{Hamming loss} --- буруу таамагласан шошгуудын
+        нийт хувь.
+    \item \textbf{Subset accuracy (Exact Match)} --- бүх шошго
+        зөв таамагласан тохиолдлын эзлэх хувь (хатуу метрик).
+\end{itemize}
+
+\section{Холбогдох судалгааны тойм}
+\label{sec:related}
+
+\subsection{Олон шошгот fundus өгөгдлийн сангууд}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{RFMiD} \cite{rfmid2021}. 3{,}200 зураг, 46 өвчний
+        шошго; 2021 онд RIADD ISBI challenge-д ашиглагдсан.
+    \item \textbf{ODIR-5K} (Peking University) --- 5000 өвчтөнөөс
+        бүрдсэн нийт 10000 fundus зураг, 8 ангилалд ангилагдана.
+    \item \textbf{MuReD} \cite{mured2022} --- ARIA, STARE, RFMiD-ээс
+        цуглуулсан 2208 зураг, 20 шошго; чанарын урьдчилсан
+        боловсруулалт + анги тэнцвэргүйг бууруулсан гэдгээрээ
+        онцлог.
+\end{itemize}
+
+\subsection{Өмнөх загварууд}
+
+Сүүлийн жилүүдэд гарсан гол судалгаанууд:
+\begin{itemize}[leftmargin=*]
+    \item Pachade et al. \cite{rfmid2021} RFMiD дээр EfficientNet
+        ба ансамбль аргууд илүү үр дүнтэй болохыг харуулсан.
+    \item Rodriguez et al. \cite{mured2022} MuReD-ийг танилцуулж,
+        EfficientNet ба Transformer-base архитектуруудыг харьцуулсан.
+    \item Sun et al. \cite{sun2021lesion} lesion-aware attention
+        ашиглан DR-ийн градусыг сайжруулж тогтоосон.
+    \item Li et al. \cite{li2022survey} fundus deep learning-ийн
+        сүүлийн үеийн тойм гаргасан.
+\end{itemize}
+
+\subsection{Энэ ажлын байр суурь}
+
+Уг ажил нь шинэ архитектур санал болгохгүй бөгөөд харин
+\emph{шинэлэг өгөгдлийн сан} (MuReD) дээр DenseNet-121 backbone-ийг
+BCE ба Focal loss-той хослуулан системтэйгээр харьцуулна. Тооцоолох
+нөөц хязгаарлагдмал орчинд ажиллах reproducible baseline нь
+дараагийн судлаачдад практик ач холбогдолтой.

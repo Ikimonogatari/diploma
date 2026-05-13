@@ -1,0 +1,149 @@
+%-------------------------------------------------------------------------------
+%	CHAPTER 4: ТУРШИЛТЫН ҮР ДҮН БА ХЭЛЭЛЦҮҮЛЭГ
+%-------------------------------------------------------------------------------
+
+\chapter{Туршилтын үр дүн ба хэлэлцүүлэг}
+\label{ch:results}
+
+\section{Туршилтын зохион байгуулалт}
+\label{sec:setup}
+
+Туршилтыг \S\ref{sec:training}-д заасан тохируулгаар DenseNet-121
+backbone дээр гүйцэтгэсэн. Хоёр алдааны функц (BCEWithLogitsLoss,
+Focal loss) -ийг ижил гарааны нөхцөлд харьцуулсан. Үндсэн харьцуулалтын
+хэмжүүр болгож mAP, macro-AUC, micro-F1, Hamming loss-ийг сонгосон.
+Бүх загварыг ImageNet-ийн pretrained жингээс эхлэн fine-tune хийсэн.
+
+% TODO: Жинхэнэ туршилт хийгдсэний дараа доорх хүснэгт, графикуудыг
+% жинхэнэ тоогоор солино.
+
+\section{Loss функцийн харьцуулалт}
+\label{sec:overall}
+
+\begin{table}[H]
+    \centering
+    \caption{DenseNet-121-ийн харьцуулалт BCE vs Focal loss
+        (validation set, single seed = 42)}
+    \label{tab:overall}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Loss} & \textbf{mAP} & \textbf{macro-AUC} & \textbf{micro-F1} & \textbf{Hamming $\downarrow$} \\
+        \midrule
+        BCE (baseline)       & 0.6751 & 0.9472 & 0.7002 & 0.0363 \\
+        Focal ($\gamma{=}2$) & 0.6492 & 0.9382 & 0.6633 & 0.0375 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% TODO: Хүснэгтийн дараагаар хэлэлцүүлэг бичих --- аль loss хамгийн
+% сайн ажилласан, юунаасаа болсон, rare class-уудад нөлөө гэх мэт.
+
+\section{Анги бүрийн гүйцэтгэл}
+\label{sec:per-class}
+
+\begin{table}[H]
+    \centering
+    \caption{Анги бүрийн ROC-AUC ба F1 (хамгийн сайн загвар + стратеги)}
+    \label{tab:perclass}
+    \begin{tabular}{lcccc}
+        \toprule
+        \textbf{Анги} & \textbf{Train n} & \textbf{AUC} & \textbf{F1} & \textbf{Threshold $t^{\ast}$} \\
+        \midrule
+        DR      &   74 & 0.950 & 0.848 & 0.45 \\
+        NORMAL  &   81 & 0.949 & 0.768 & 0.15 \\
+        MH      &   29 & 0.957 & 0.667 & 0.75 \\
+        ODC     &   38 & 0.957 & 0.784 & 0.50 \\
+        TSLN    &   22 & 0.979 & 0.735 & 0.40 \\
+        ARMD    &   28 & 0.990 & 0.836 & 0.65 \\
+        DN      &   29 & 0.919 & 0.553 & 0.50 \\
+        MYA     &   19 & 0.989 & 0.919 & 0.55 \\
+        BRVO    &   15 & 0.977 & 0.769 & 0.70 \\
+        ODP     &    9 & 0.861 & 0.400 & 0.20 \\
+        CRVO    &    8 & 0.980 & 0.800 & 0.45 \\
+        CNV     &   13 & 0.987 & 0.846 & 0.30 \\
+        RS      &   11 & 0.994 & 0.833 & 0.05 \\
+        ODE     &    7 & 0.907 & 0.588 & 0.05 \\
+        LS      &    9 & 0.983 & 0.615 & 0.45 \\
+        CSR     &    5 & 0.986 & 0.750 & 0.60 \\
+        HTR     &    7 & 0.924 & 0.444 & 0.45 \\
+        ASR     &    6 & 0.885 & 0.316 & 0.15 \\
+        CRS     &    5 & 0.931 & 0.571 & 0.20 \\
+        OTHER   &   46 & 0.839 & 0.518 & 0.05 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Confusion matrix ба алдааны төрлүүд}
+
+% TODO: Confusion matrix эсвэл per-class TP/FP/FN-ийн график.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{Figures/confusion_bce.png}
+  \caption{DenseNet-121 + BCE loss-ийн per-class confusion matrix.}
+  \label{fig:cm}
+\end{figure}
+
+\subsection{ROC ба Precision-Recall муруй}
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{Figures/roc_bce.png}
+  \caption{DenseNet-121 + BCE loss-ийн per-class ROC муруй.}
+  \label{fig:roc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{Figures/pr_bce.png}
+  \caption{DenseNet-121 + BCE loss-ийн per-class Precision-Recall муруй.}
+  \label{fig:pr}
+\end{figure}
+
+
+\section{Шинж бэлдэлтийн харагдац (Grad-CAM)}
+\label{sec:gradcam}
+
+Загварын шийдвэрийг тайлбарлахын тулд Grad-CAM \cite{selvaraju2017gradcam}
+ашиглан анги бүрд CNN ямар бүсэд анхаардгийг визуалчиллаа. Жишээ нь
+DR-ийн тохиолдолд hemorrhage, exudate байрлалд heatmap-ийн идэвх өндөр
+байх ёстой.
+
+% TODO: 4-6 өөр case-ийн Grad-CAM зураг (зөв таамагласан, буруу
+% таамагласан гэх мэт).
+
+\section{Харьцуулсан шинжилгээ}
+\label{sec:comparison}
+
+\begin{table}[H]
+    \centering
+    \caption{MuReD дээрх өмнөх судалгаатай харьцуулалт}
+    \label{tab:vs-prior}
+    \begin{tabular}{llcc}
+        \toprule
+        \textbf{Эх сурвалж} & \textbf{Загвар} & \textbf{mAP} & \textbf{macro-AUC} \\
+        \midrule
+        Rodriguez et al.\ \cite{mured2022} & EfficientNet-B5  & --- & --- \\
+        \textbf{Энэ ажил} & DenseNet-121 (BCE) & 0.6751 & 0.9472 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Хязгаарлалт}
+\label{sec:limitations}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Өгөгдлийн хэмжээ.} 2{,}208 зураг нь гүн загварт
+        харьцангуй бага бөгөөд rare class-уудад тогтворгүй үр дүн
+        авчирч болно.
+    \item \textbf{Domain shift.} ARIA, STARE, RFMiD гэсэн өөр өөр
+        эх сурвалжаас цуглуулсан тул камер, гэрэлтүүлгийн тархалт
+        ялгаатай.
+    \item \textbf{Шошгын чанар.} Зарим шошго (e.g., AMD) нь
+        нийгмийн стандарт ангиллын дагуу тэгш бус байдалтай.
+    \item \textbf{Тайлбарлах боломж.} Grad-CAM нь шийдвэрийг бүрэн
+        тайлбарлахгүй; клиник хэрэглээнд нэмэлт интерпретэйшн
+        шаардлагатай.
+    \item \textbf{Хязгаарлагдмал тооцоолох нөөц.} GTX 1650 (4\,GB)
+        дээр batch size бага, single-seed протоколтой.
+\end{itemize}

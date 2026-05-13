@@ -1,0 +1,287 @@
+%-------------------------------------------------------------------------------
+%	WORK PLAN & REVIEW PAGE
+%-------------------------------------------------------------------------------
+
+%---------------------ТӨЛӨВЛӨГӨӨНИЙ ХУУДАС-----------------------------------
+\begin{titlepage}
+\noindent Батлав. \deptname-ийн эрхлэгч:
+\begin{flushright}
+\makebox[6cm]{\dotfill} /\chairname/
+\end{flushright}
+Удирдагч:\makebox[6cm]{\dotfill} /\supname/
+
+\begin{center}
+\textbf{{\large \textsc{Дипломын төсөл гүйцэтгэх төлөвлөгөө}}}\\[0.5cm]
+\end{center}
+
+\noindent \textbf{Дипломын төслийн сэдэв:}\\
+\textbf{Монгол}: ``\ttitle'' \\
+\textbf{Англи}: ``\ttitleng''\\
+
+\noindent \textbf{Төслийн зорилго}: Нүдний торлог бүрхэвчийн 20 төрлийн өвчнийг
+fundus зургаас олон шошгот ангилах DenseNet-121 суурилсан гүн сургалтын загвар
+хөгжүүлж, BCEWithLogitsLoss болон Focal loss-ийг харьцуулан үнэлэх.\\
+
+\noindent \textbf{Гүйцэтгэх оюутны овог нэр}:\makebox[4cm]{ } \shortname /\studentcode/\\
+\textbf{Холбоо барих утас}: \makebox[7cm]{ }\phonenum \\
+
+\noindent
+\begin{tabularx}{1\textwidth}{| >{\centering\arraybackslash}p{0.5cm}
+    | X
+    | >{\centering\arraybackslash}p{1.2cm}
+    | >{\centering\arraybackslash}p{1.5cm} |}
+\hline
+№ & Ажлын бүлэг, хэсгийн нэр & эзлэх хувь & дуусах хугацаа \\ \hline
+\multicolumn{4}{|l|}{\parbox[l]{13cm}{Бүлэг №1. Удиртгал}} \\ \hline
+1 & \parbox[l]{9cm}{\vspace{0.1cm}
+    1.1 Сэдвийн үндэслэл, хамаарал\\
+    1.2 Судалгааны зорилго, зорилт\\
+    1.3 Шинэлэг тал, ажлын бүтэц\\
+    1.4 Бүлгийн дүгнэлт\vspace{0.1cm}} & 10\% & III.21 \\ \hline
+\multicolumn{4}{|l|}{\parbox[l]{13cm}{Бүлэг №2. Онолын үндэслэл ба уран зохиолын тойм}} \\ \hline
+2 & \parbox[l]{9cm}{\vspace{0.1cm}
+    2.1 Нүдний торлог бүрхэвчийн анатоми, өвчнүүд\\
+    2.2 Fundus дүрсжүүлэлт ба урьдчилсан боловсруулалт\\
+    2.3 Гүн сургалт, CNN, transfer learning\\
+    2.4 Олон шошгот ангилал, холбогдох судалгааны тойм\\
+    2.5 Бүлгийн дүгнэлт\vspace{0.1cm}} & 25\% & IV.11 \\ \hline
+\multicolumn{4}{|l|}{\parbox[l]{13cm}{Бүлэг №3. Судалгааны арга зүй ба систем зохиомж}} \\ \hline
+3 & \parbox[l]{9cm}{\vspace{0.1cm}
+    3.1 Системийн ерөнхий архитектур\\
+    3.2 MuReD өгөгдлийн сан, augmentation\\
+    3.3 DenseNet-121 загварын бүтэц\\
+    3.4 Алдааны функц: BCE ба Focal loss\\
+    3.5 Сургалтын протокол, үнэлгээний метрик\\
+    3.6 Бүлгийн дүгнэлт\vspace{0.1cm}} & 25\% & IV.25 \\ \hline
+\multicolumn{4}{|l|}{\parbox[l]{13cm}{Бүлэг №4. Туршилтын үр дүн ба хэлэлцүүлэг}} \\ \hline
+4 & \parbox[l]{9cm}{\vspace{0.1cm}
+    4.1 Туршилтын зохион байгуулалт\\
+    4.2 BCE vs Focal loss харьцуулалт\\
+    4.3 Анги тус бүрийн үнэлгээ\\
+    4.4 Grad-CAM визуалчлал\\
+    4.5 Бүлгийн дүгнэлт\vspace{0.1cm}} & 25\% & V.16 \\ \hline
+\multicolumn{4}{|l|}{\parbox[l]{13cm}{Бүлэг №5. Оношлогооны веб платформ}} \\ \hline
+5 & \parbox[l]{9cm}{\vspace{0.1cm}
+    5.1 Платформын архитектур\\
+    5.2 FastAPI ML микросервис\\
+    5.3 Next.js фронтэнд\\
+    5.4 Supabase өгөгдлийн сан\\
+    5.5 Бүлгийн дүгнэлт\vspace{0.1cm}} & 10\% & V.23 \\ \hline
+\multicolumn{4}{|l|}{Дүгнэлт ба санал зөвлөмж} \\ \hline
+6 & Ерөнхий дүгнэлт, санал зөвлөмж, цаашдын чиглэл & 5\% & V.30 \\ \hline
+\end{tabularx}
+
+\vspace{0.5cm}
+Төлөвлөгөөг боловсруулсан оюутан: \makebox[3cm]{\dotfill} /\shortname/
+\end{titlepage}
+
+%---------------------ҮЗЛЭГИЙН ХУУДАС 1-----------------------------------
+\newpage
+\begin{titlepage}
+\small
+\begin{center}
+\textbf{{\large ТӨГСӨЛТИЙН АЖЛЫН ҮЗЛЭГИЙН ХУУДАС}}\\
+\end{center}
+\vspace*{0.5cm}
+\noindent Оюутны код: \studentcode \\
+Оюутны нэр: \shortname \\
+Сэдвийн монгол нэр: ``\ttitle'' \\
+Сэдвийн англи нэр: ``\ttitleng'' \\
+Удирдагч багш: \supname \\
+Зөвлөгч багш: \advicenameA, \advicenameB \\
+
+\begin{center}
+\begin{tabular}{|>{\centering}p{0.6cm}|>{\centering}p{2cm}|p{4cm}|>{\centering}p{3cm}|p{4.5cm}|}
+\hline
+№ & Үзлэгийн гүйцэтгэл & \centering Гүйцэтгэлийн 30\%-с багагүй байна. & Огноо &
+    \centering\arraybackslash Удирдагч \supname\ багшийн гарын үсэг \\ \hline
+\multirow{3}{*}{1} & \multirow{3}{*}{Үзлэг-1} & & \multirow{3}{*}{III/10--III/21} & \\[0.4cm]
+ & & & & \\[0.4cm]
+ & & & & \\[0.2cm] \hline
+\end{tabular}
+\end{center}
+
+Багшийн товч зөвлөгөө, тайлбар:
+\begin{center}
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\vspace{0.2cm}
+Үзлэг-1 хийсэн багш:\makebox[3cm]{\dotfill} /\supname/
+\end{center}
+
+\vspace{0.8cm}
+\begin{center}
+\begin{tabular}{|>{\centering}p{0.6cm}|>{\centering}p{2cm}|>{\centering}p{2.2cm}|p{3cm}|>{\centering}p{2.5cm}|p{3.2cm}|}
+\hline
+№ & Үзлэгийн гүйцэтгэл & Авсан оноо (10) & \centering Гүйцэтгэлийн 50\%-с багагүй байна. & Огноо &
+    \centering\arraybackslash \advicenameA\ багшийн гарын үсэг \\ \hline
+\multirow{3}{*}{2} & \multirow{3}{*}{Үзлэг-2} & & & \multirow{3}{*}{III/31--IV/11} & \\[0.4cm]
+ & & & & & \\[0.4cm]
+ & & & & & \\[0.2cm] \hline
+\end{tabular}
+\end{center}
+
+Багшийн товч зөвлөгөө, тайлбар:
+\begin{center}
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\vspace{0.2cm}
+Үзлэг-2 хийсэн багш:\makebox[3cm]{\dotfill} /\advicenameA/
+\end{center}
+\end{titlepage}
+
+%---------------------ҮЗЛЭГИЙН ХУУДАС 2-----------------------------------
+\newpage
+\begin{titlepage}
+\small
+\begin{center}
+\textbf{{\large ТӨГСӨЛТИЙН АЖЛЫН ҮЗЛЭГИЙН ХУУДАС}}\\
+\end{center}
+\vspace*{0.5cm}
+\noindent Оюутны код: \studentcode \\
+Оюутны нэр: \shortname \\
+Сэдвийн монгол нэр: ``\ttitle'' \\
+Сэдвийн англи нэр: ``\ttitleng'' \\
+Удирдагч багш: \supname \\
+Зөвлөгч багш: \advicenameA, \advicenameB \\
+
+\begin{center}
+\begin{tabular}{|>{\centering}p{0.6cm}|>{\centering}p{2cm}|>{\centering}p{2.2cm}|p{3cm}|>{\centering}p{2.5cm}|p{3.2cm}|}
+\hline
+№ & Үзлэгийн гүйцэтгэл & Авсан оноо (10) & \centering Гүйцэтгэлийн 70\%-с багагүй байна. & Огноо &
+    \centering\arraybackslash \advicenameB\ багшийн гарын үсэг \\ \hline
+\multirow{3}{*}{3} & \multirow{3}{*}{Үзлэг-3} & & & \multirow{3}{*}{IV/21--V/2} & \\[0.4cm]
+ & & & & & \\[0.4cm]
+ & & & & & \\[0.2cm] \hline
+\end{tabular}
+\end{center}
+
+Багшийн товч зөвлөгөө, тайлбар:
+\begin{center}
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\vspace{0.2cm}
+Үзлэг-3 хийсэн багш:\makebox[3cm]{\dotfill} /\advicenameB/
+\end{center}
+
+\vspace{0.8cm}
+\begin{center}
+\begin{tabular}{|>{\centering}p{0.6cm}|>{\centering}p{2cm}|p{4cm}|>{\centering}p{3cm}|p{4.5cm}|}
+\hline
+№ & Үзлэгийн гүйцэтгэл & \centering Гүйцэтгэлийн 90\%-с багагүй байна. & Огноо &
+    \centering\arraybackslash Удирдагч \supname\ багшийн гарын үсэг \\ \hline
+\multirow{3}{*}{4} & \multirow{3}{*}{Үзлэг-4} & & \multirow{3}{*}{V/5--V/16} & \\[0.4cm]
+ & & & & \\[0.4cm]
+ & & & & \\[0.2cm] \hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+\begin{center}
+\begin{tabular}{|>{\centering}p{0.6cm}|p{7cm}|>{\centering}p{2cm}|p{4cm}|}
+\hline
+№ & \centering Удирдагч \supname\ багшийн үнэлгээ (30 оноо) & Огноо &
+    \centering\arraybackslash Удирдагч багшийн гарын үсэг \\ \hline
+ & & V/17 & \\[0.6cm] \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\vspace{0.5cm}
+Удирдагч багш:\makebox[3cm]{\dotfill} /\supname/ \\[0.5cm]
+\textit{\footnotesize Жич: Удирдагч багш өөрийн үнэлгээгээ 30 хүртэл оноогоор өгөх ба
+үнэлгээ тавьсан хуудсыг оюутанд буцааж өгөлгүй төгсөлтийн нарийн бичгийн даргад хураалгана уу.}
+\end{center}
+\end{titlepage}
+
+%---------------------ГҮЙЦЭТГЭЛИЙН ХУУДАС-----------------------------------
+\newpage
+\begin{titlepage}
+\begin{center}
+\vspace*{2cm}
+\textbf{{\large ТӨГСӨЛТИЙН АЖЛЫН ЯВЦ}}\\[0.5cm]
+
+\begin{tabularx}{1\textwidth}{| >{\centering\arraybackslash}p{0.5cm}
+    | X
+    | >{\centering\arraybackslash}p{2cm}
+    | >{\centering\arraybackslash}p{2.5cm} |}
+\hline
+№ & Хийж гүйцэтгэсэн ажил & Биелсэн хугацаа & Удирдагчийн гарын үсэг \\ \hline
+1 & Бүлэг №1. Удиртгал & 2025-3-21 & \\ \hline
+2 & Бүлэг №2. Онолын үндэслэл ба уран зохиолын тойм & 2025-4-11 & \\ \hline
+3 & Бүлэг №3. Судалгааны арга зүй ба систем зохиомж & 2025-4-25 & \\ \hline
+4 & Бүлэг №4. Туршилтын үр дүн ба хэлэлцүүлэг & 2025-5-16 & \\ \hline
+5 & Бүлэг №5. Оношлогооны веб платформ & 2025-5-23 & \\ \hline
+6 & Дүгнэлт ба санал зөвлөмж & 2025-5-30 & \\ \hline
+\end{tabularx}
+
+\vspace{1cm}
+Ажлын товч дүгнэлт \\[0.5cm]
+\dotfill \\[0.2cm] \dotfill \\[0.2cm] \dotfill \\[0.2cm]
+\dotfill \\[0.2cm] \dotfill \\[0.2cm] \dotfill \\[0.5cm]
+
+Удирдагч: \makebox[3cm]{\dotfill} /\supname/ \\
+
+\vspace{2cm}
+ЗӨВШӨӨРӨЛ \\[0.5cm]
+Оюутан \shortname-н бичсэн төгсөлтийн ажлыг УШК-д хамгаалуулахаар тодорхойлов.\\[0.5cm]
+Салбарын эрхлэгч: \makebox[3cm]{\dotfill} /\chairname/
+\end{center}
+\end{titlepage}
+
+%---------------------ШҮҮМЖИЙН ХУУДАС-----------------------------------
+\newpage
+\begin{titlepage}
+\begin{center}
+{\scshape\Large \univname\par}
+{\scshape\large \facname\par}\vspace{1cm}
+\textbf{{\Large ШҮҮМЖИЙН ХУУДАС}}\\[1cm]
+\end{center}
+
+\normalsize
+\deptname-ийн төгсөх курсийн оюутан \shortname-н ``\ttitle'' сэдэвт
+төгсөлтийн ажлын шүүмж.
+
+\begin{enumerate}
+\item Төслөөр дэвшүүлсэн асуудал, үүнтэй холбоотой онолын материал уншиж
+судалсан байдал. Холбогдох судалгааны үр дүнг тусгасан эсэх. (6 оноо)
+\begin{center}
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.4cm]
+\end{center}
+\item Төслийн ерөнхий агуулга. Шийдсэн зүйлүүд, хүрсэн үр дүн.
+Өөрийн санааг гарган харьцуулалт хийж дүгнэж байгаа чадвар. (6 оноо)
+\begin{center}
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.4cm]
+\end{center}
+\item Эмх цэгцтэй, стандарт хангасан бичвэр. Анзаарагдсан алдаанууд. (6 оноо)
+\begin{center}
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\dotfill \\[0.15cm] \dotfill \\[0.4cm]
+\end{center}
+\end{enumerate}
+\end{titlepage}
+
+\newpage
+\begin{titlepage}
+\begin{enumerate}
+\item[4.] Төслөөр орхигдуулсан болон дутуу болсон зүйлүүд. (6 оноо)
+\begin{center}
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.4cm]
+\end{center}
+\item[5.] Төслийн талаар онцолж тэмдэглэх зүйлүүд. (6 оноо)
+\begin{center}
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.15cm]
+\dotfill \\[0.15cm] \dotfill \\[0.15cm] \dotfill \\[0.4cm]
+\end{center}
+\item[6.] Ерөнхий оноо. (30 оноо)
+\begin{center}
+\dotfill \\[1cm]
+\end{center}
+\end{enumerate}
+Шүүмж бичсэн: \makebox[3cm]{\dotfill} /\hspace{4cm}/ \\[0.5cm]
+Ажлын газар: \dotfill \\[0.5cm]
+Хаяг (Утас): \makebox[5cm]{\dotfill}
+\end{titlepage}

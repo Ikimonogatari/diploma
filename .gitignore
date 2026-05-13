@@ -1,0 +1,43 @@
+# Other person's diploma
+Ч.Хангал_B210970029/
+
+# Claude
+CLAUDE.md
+REMAINING_WORK.md
+.claude/
+
+# Docs/plans
+docs/
+
+# LaTeX build artifacts
+diploma/main.pdf
+diploma/main.aux
+diploma/main.bbl
+diploma/main.blg
+diploma/main.log
+diploma/main.out
+diploma/main.toc
+diploma/main.lot
+diploma/main.lof
+diploma/*.synctex.gz
+diploma/**/*.aux
+texput.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+platform/backend/__pycache__/
+platform/backend/*.egg-info/
+
+# ML artifacts (large files)
+diploma/Code/runs/
+
+# Node
+platform/frontend/node_modules/
+platform/frontend/.next/
+platform/frontend/.env.local
+
+# OS
+.DS_Store
+Thumbs.db

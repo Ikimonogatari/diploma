@@ -1,0 +1,79 @@
+%-------------------------------------------------------------------------------
+%	CONCLUSION  --  Дүгнэлт
+%-------------------------------------------------------------------------------
+
+\chapter{Дүгнэлт ба санал зөвлөмж}
+\label{ch:conclusion}
+
+\section{Дүгнэлт}
+\label{sec:conclusion}
+
+Энэхүү дипломын ажилд нүдний зургийг ашиглан гүн сургалтын аргаар
+эмнэлгийн оношлогоо хийх платформ хөгжүүлж, MuReD өгөгдлийн сан
+дээр дараах гол үр дүнг гаргалаа:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Уран зохиолын тойм.} Нүдний өвчин, fundus
+        дүрсжүүлэлт, CAD, CNN, transfer learning, multi-label
+        classification болон холбогдох уран зохиолыг системтэйгээр
+        шинжилсэн.
+
+    \item \textbf{Системийн зохиомж.} Урьдчилсан боловсруулалт,
+        augmentation, training pipeline, threshold-ийн оновчлол,
+        үнэлгээний протокол гэх мэт reproducible туршилтын бүтцийг
+        бүтээсэн.
+
+    \item \textbf{Загварын fine-tuning.} ImageNet-д pretrained
+        DenseNet-121 backbone-ийг MuReD дээр 25 epoch fine-tune хийж,
+        BCE loss-ын хувьд \textbf{mAP\,=\,0.675, macro-AUC\,=\,0.947,
+        micro-F1\,=\,0.700, Hamming\,=\,0.036} үзүүлэлтийг test
+        set дээр авсан.
+
+    \item \textbf{Loss функцийн харьцуулалт.}
+        BCEWithLogitsLoss (\textit{mAP\,=\,0.675}) нь Focal loss
+        (\textit{mAP\,=\,0.649})-аас давуу байсан бөгөөд энэ нь
+        MuReD-ийн харьцангуй тэнцвэртэй ангийн тархалттай нөхцөлд
+        focal loss-ын давуу тал тодорхой биш болохыг харуулав.
+        Гэхдээ ODP, ASR гэх мэт маш ховор ангиудын F1-д focal loss
+        зарим тохиолдолд илүү сайн байсан.
+
+    \item \textbf{Оношлогооны веб платформ.} Сургасан DenseNet-121
+        загварыг FastAPI микросервис, Next.js\,16 фронтэнд, Supabase
+        өгөгдлийн сан бүхий платформд байрлуулсан. Платформ нь fundus
+        зургийг байршуулснаар 20 өвчний магадлал болон Grad-CAM
+        дулааны зураглалыг $\sim$1.5 секундэд эмчид харуулна.
+\end{enumerate}
+
+Зорилтын хүрэхийн хувьд: судалгааны зорилго болох
+\textit{``нүдний зураг ашиглан гүн сургалтын аргаар уламжлалт
+эмнэлгийн оношлогоо хийх платформ хөгжүүлэх''}-ийг бүрэн
+хэрэгжүүлсэн гэж дүгнэж байна.
+
+\section{Санал зөвлөмж}
+\label{sec:recommendations}
+
+\begin{itemize}[leftmargin=*]
+    \item Эмнэлзүйн practice-д нэвтрүүлэхийн өмнө том дотоодын
+        датасет дээр гадаад validation хийх (external test set).
+    \item Threshold-ийг анги бүрд тус тусдаа тохируулж үнэлгээний
+        харилцан уялдааг сайжруулах.
+    \item Платформыг үүлэн орчинд (cloud) байрлуулж, олон хэрэглэгчид
+        зэрэг хандах боломжтой болгох.
+\end{itemize}
+
+\section{Цаашдын ажлын чиглэл}
+\label{sec:future}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Vision Transformer (ViT, Swin)} архитектурын
+        харьцуулалт.
+    \item \textbf{Self-supervised pretraining} (SimCLR, MoCo, MAE)-д
+        суурилсан зорилтот pretraining.
+    \item \textbf{Олон үндэстэй ансамбль} ---
+        ARIA/STARE/RFMiD source-аар тус тусдаа сургасан загваруудыг
+        нэгтгэх.
+    \item \textbf{Тайлбарлах AI (XAI).} Grad-CAM-аас гадна
+        Integrated Gradients, SHAP.
+    \item \textbf{Мобайл/edge deployment.} Quantisation, pruning
+        ашиглан жижиг төхөөрөмжид зориулсан хувилбар.
+\end{itemize}
